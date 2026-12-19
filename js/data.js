@@ -17,7 +17,7 @@ window.PORTFOLIO_DATA = {
     location: 'Manchester, United Kingdom',
     availability: 'Seeking Graduate AI/ML & Software Engineering Roles',
     github: 'https://github.com/zedd-007',
-    linkedin: 'https://www.linkedin.com/in/zaid-chikte-a6078421b/',
+    linkedin: 'https://www.linkedin.com/in/zaid-chikte/',
     cvAiMlPath: 'assets/cv/Zaid_Chikte_Graduate_AI_ML_CV.pdf',
     cvSwePath: 'assets/cv/Zaid_Chikte_Graduate_Software_Engineer_CV.pdf',
   },
