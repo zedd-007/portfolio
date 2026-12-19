@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zaid Chikte — AI/ML Engineer &amp; Full-Stack Developer</title>
+  <meta name="description" content="Portfolio of Zaid Chikte — MSc Artificial Intelligence student at Manchester Metropolitan University specializing in Machine Learning, Deep Learning, NLP, Computer Vision, and Full-Stack Development." />
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              DEFAULT: '#ffbd39',
+              light: '#ffd166',
+              dark: '#e0a224',
+            },
+            surface: {
+              DEFAULT: '#161616',
+              light: '#1f1f1f',
+              border: '#262626',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-black text-gray-300 antialiased selection:bg-gold selection:text-black">
+
+  <!-- ==================== 1. STICKY NAVIGATION BAR ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-black/80 backdrop-blur-md border-b border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-2 group">
+          <span class="w-9 h-9 rounded-lg bg-gold text-black font-black text-lg flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform" data-bind="initials">ZC</span>
+          <span class="text-white font-extrabold text-xl tracking-wide uppercase">
+            <span data-bind="firstName">Zaid</span><span class="text-gold">.</span>
+          </span>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+          <a href="#home" class="nav-link active text-gray-200 hover:text-gold transition-colors">Home</a>
+          <a href="#about" class="nav-link text-gray-200 hover:text-gold transition-colors">About</a>
+          <a href="#resume" class="nav-link text-gray-200 hover:text-gold transition-colors">Resume</a>
+          <a href="#skills" class="nav-link text-gray-200 hover:text-gold transition-colors">Skills</a>
+          <a href="#projects" class="nav-link text-gray-200 hover:text-gold transition-colors">Projects</a>
+          <a href="#contact" class="nav-link text-gray-200 hover:text-gold transition-colors">Contact</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-3">
+          <button
+            id="openCustomizeBtn"
+            type="button"
+            class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs font-semibold border border-surface-border bg-surface text-gray-200 hover:border-gold hover:text-gold transition-all"
+            title="Live-edit your portfolio details"
+          >
+            <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+            </svg>
+            <span>Customize</span>
+          </button>
+
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Toggle Menu"
+            class="md:hidden p-2.5 rounded-lg bg-surface border border-surface-border text-gray-200 hover:text-gold hover:border-gold transition-colors"
+          >
+            <svg id="menuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="md:hidden hidden bg-[#0d0d0d] border-b border-surface-border px-4 pt-2 pb-5 space-y-1">
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gold bg-surface">Home</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-gold hover:bg-surface">About</a>
+      <a href="#resume" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-gold hover:bg-surface">Resume</a>
+      <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-gold hover:bg-surface">Skills</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-gold hover:bg-surface">Projects</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-300 hover:text-gold hover:bg-surface">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden">
+    <div class="absolute top-1/4 -left-32 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-10 right-0 w-80 h-80 bg-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Text Column -->
+        <div class="lg:col-span-7 text-left space-y-6">
+          <p class="text-gold font-bold tracking-[0.25em] text-xs sm:text-sm uppercase">HELLO!</p>
+
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-tight">
+            I'm <span class="text-gold" data-bind="fullName">Zaid Chikte</span>
+          </h1>
+
+          <!-- Animated Typewriter Role -->
+          <div class="text-xl sm:text-2xl lg:text-3xl font-semibold text-gray-200 min-h-[2.5rem] flex items-center">
+            <span id="typewriterText" class="text-white"></span>
+            <span class="typewriter-cursor"></span>
+          </div>
+
+          <p class="text-gray-400 text-base sm:text-lg max-w-xl leading-relaxed" data-bind="heroIntro">
+            MSc Artificial Intelligence student at Manchester Metropolitan University building predictive ML pipelines, deep learning &amp; NLP systems, LLM-integrated robotic planners, and MERN / Flask web applications.
+          </p>
+
+          <!-- CTA Pill Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#contact"
+              class="px-8 py-3.5 rounded-full bg-gold text-black font-bold text-sm uppercase tracking-wider hover:bg-gold-light hover:shadow-[0_0_25px_rgba(255,189,57,0.45)] transition-all"
+            >
+              Hire Me
+            </a>
+            <a
+              href="#projects"
+              class="px-8 py-3.5 rounded-full border border-white/30 text-white font-bold text-sm uppercase tracking-wider hover:border-gold hover:text-gold transition-all"
+            >
+              My Works
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Stylized Developer Portrait / Terminal Frame -->
+        <div class="lg:col-span-5 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md">
+            <div class="relative rounded-3xl bg-gradient-to-br from-[#1c1c1c] via-[#121212] to-[#080808] p-6 border border-white/10 gold-glow">
+              <div class="flex items-center justify-between mb-5 pb-3 border-b border-white/10">
+                <div class="flex items-center gap-2">
+                  <span class="w-3 h-3 rounded-full bg-red-500/80"></span>
+                  <span class="w-3 h-3 rounded-full bg-gold"></span>
+                  <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+                </div>
+                <span class="text-[11px] font-mono text-gray-400">warehouse_planner.py</span>
+              </div>
+
+              <!-- TIP: Replace this SVG block with <img src="assets/profile.jpg" alt="Zaid Chikte" class="w-56 h-56 rounded-full object-cover border-2 border-gold" /> if you want to use your photo -->
+              <div class="relative rounded-2xl bg-[#0b0b0b] border border-white/5 p-6 flex flex-col items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 opacity-15" style="background-image: radial-gradient(#ffbd39 1px, transparent 1px); background-size: 18px 18px;"></div>
+
+                <svg class="w-48 h-48 relative z-10" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="110" cy="110" r="92" stroke="#ffbd39" stroke-opacity="0.25" stroke-width="1.5" stroke-dasharray="6 6" />
+                  <circle cx="110" cy="110" r="76" fill="url(#avatarBg)" />
+                  <path d="M52 178C56 146 80 134 110 134C140 134 164 146 168 178" fill="#1e1e1e" stroke="#ffbd39" stroke-width="2" />
+                  <path d="M90 136L110 158L130 136" stroke="#ffbd39" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="110" cy="94" r="32" fill="#262626" stroke="#ffbd39" stroke-width="2" />
+                  <rect x="87" y="86" width="19" height="12" rx="4" fill="#0d0d0d" stroke="#ffbd39" stroke-width="2" />
+                  <rect x="114" y="86" width="19" height="12" rx="4" fill="#0d0d0d" stroke="#ffbd39" stroke-width="2" />
+                  <line x1="106" y1="92" x2="114" y2="92" stroke="#ffbd39" stroke-width="2" />
+                  <path d="M102 108C106 112 114 112 118 108" stroke="#ffbd39" stroke-width="2" stroke-linecap="round" />
+                  <path d="M36 96L24 108L36 120" stroke="#ffbd39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+                  <path d="M184 96L196 108L184 120" stroke="#ffbd39" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.7" />
+                  <defs>
+                    <radialGradient id="avatarBg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(110 95) rotate(90) scale(80)">
+                      <stop stop-color="#ffbd39" stop-opacity="0.18" />
+                      <stop offset="1" stop-color="#111111" stop-opacity="0.9" />
+                    </radialGradient>
+                  </defs>
+                </svg>
+
+                <div class="relative z-10 mt-4 w-full rounded-xl bg-black/80 border border-white/10 px-4 py-3 font-mono text-xs text-gray-300">
+                  <div class="flex items-center justify-between text-[11px] text-gray-400 mb-1">
+                    <span>status: <span class="text-emerald-400 font-semibold">Manchester, UK</span></span>
+                    <span class="text-gold">MSc AI</span>
+                  </div>
+                  <p class="truncate"><span class="text-gold">&gt;</span> plan_path(<span class="text-white">"A_Star_LLM"</span>) <span class="text-emerald-400">✓</span></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Tech Badges -->
+            <div class="float-slow absolute -top-4 -left-4 sm:-left-6 px-3.5 py-2 rounded-xl bg-surface border border-gold/40 shadow-xl flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+              <span class="text-xs font-semibold text-white">PyTorch &amp; ML</span>
+            </div>
+
+            <div class="float-med absolute top-1/2 -right-3 sm:-right-6 px-3.5 py-2 rounded-xl bg-surface border border-white/15 shadow-xl flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>
+              <span class="text-xs font-semibold text-white">MERN &amp; Flask</span>
+            </div>
+
+            <div class="float-fast absolute -bottom-4 left-6 px-3.5 py-2 rounded-xl bg-surface border border-white/15 shadow-xl flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+              <span class="text-xs font-semibold text-white">NLP &amp; LLMs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ABOUT SECTION ==================== -->
+  <section id="about" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Profile Card -->
+        <div class="lg:col-span-5 reveal">
+          <div class="rounded-3xl bg-surface border border-surface-border p-8 relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-48 h-48 bg-gold/10 rounded-full blur-2xl"></div>
+
+            <div class="w-28 h-28 rounded-2xl bg-gradient-to-br from-gold to-amber-600 p-[2px] mb-6">
+              <div class="w-full h-full rounded-2xl bg-[#111] flex items-center justify-center">
+                <span class="text-4xl font-black text-gold" data-bind="initials">ZC</span>
+              </div>
+            </div>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-4">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+              Open to Graduate Roles
+            </div>
+
+            <h3 class="text-2xl font-bold text-white mb-1" data-bind="fullName">Zaid Chikte</h3>
+            <p class="text-gold text-sm font-medium mb-6" data-bind="role">AI/ML Engineer &amp; Full-Stack Developer</p>
+
+            <div class="grid grid-cols-2 gap-4 pt-6 border-t border-white/10">
+              <div class="rounded-xl bg-black/50 p-4 border border-white/5">
+                <p class="text-2xl font-extrabold text-gold">MSc</p>
+                <p class="text-xs text-gray-400 mt-1">AI · ManMet '27</p>
+              </div>
+              <div class="rounded-xl bg-black/50 p-4 border border-white/5">
+                <p class="text-2xl font-extrabold text-white">B.E.</p>
+                <p class="text-xs text-gray-400 mt-1">AI &amp; ML · SIES GST</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Bio & Details -->
+        <div class="lg:col-span-7 reveal">
+          <div class="section-heading-wrap mb-8">
+            <span class="watermark-text watermark-left">About</span>
+            <h2 class="relative z-10 text-3xl sm:text-5xl font-extrabold text-white">About Me</h2>
+          </div>
+
+          <p class="text-gray-400 leading-relaxed mb-8 text-base" data-bind="bio">
+            I am an MSc Artificial Intelligence student at Manchester Metropolitan University with a B.E. in Artificial Intelligence and Machine Learning.
+          </p>
+
+          <ul class="space-y-3.5 mb-8 text-sm sm:text-base">
+            <li class="flex flex-col sm:flex-row sm:items-center">
+              <span class="w-36 font-semibold text-white">Name:</span>
+              <span class="text-gray-400" data-bind="fullName">Zaid Chikte</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-center">
+              <span class="w-36 font-semibold text-white">Education:</span>
+              <span class="text-gray-400" data-bind="educationShort">MSc Artificial Intelligence — Manchester Metropolitan University</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-center">
+              <span class="w-36 font-semibold text-white">Location:</span>
+              <span class="text-gray-400" data-bind="location">Manchester, United Kingdom</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-center">
+              <span class="w-36 font-semibold text-white">Email:</span>
+              <span class="text-gray-400" data-bind="email">zachikte2706@gmail.com</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-center">
+              <span class="w-36 font-semibold text-white">Focus:</span>
+              <span class="text-gold font-medium" data-bind="availability">Seeking Graduate AI/ML &amp; Software Engineering Roles</span>
+            </li>
+          </ul>
+
+          <!-- Download CV Buttons (Wired to real PDFs in assets/cv/) -->
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              data-bind-href="cvAiMl"
+              href="assets/cv/Zaid_Chikte_Graduate_AI_ML_CV.pdf"
+              download
+              class="px-7 py-3.5 rounded-full bg-gold text-black font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-gold-light hover:shadow-[0_0_25px_rgba(255,189,57,0.4)] transition-all inline-flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Download AI/ML CV
+            </a>
+
+            <a
+              data-bind-href="cvSwe"
+              href="assets/cv/Zaid_Chikte_Graduate_Software_Engineer_CV.pdf"
+              download
+              class="px-7 py-3.5 rounded-full border border-white/25 text-white font-bold text-xs sm:text-sm uppercase tracking-wider hover:border-gold hover:text-gold transition-all inline-flex items-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+              </svg>
+              Software Eng. CV
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. RESUME SECTION ==================== -->
+  <section id="resume" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <div class="section-heading-wrap">
+          <span class="watermark-text">Resume</span>
+          <h2 class="relative z-10 text-3xl sm:text-5xl font-extrabold text-white">Resume</h2>
+        </div>
+        <p class="text-gray-400 max-w-2xl mx-auto mt-5 text-sm sm:text-base">
+          My academic background in Artificial Intelligence, industry internship experience, and conference participation.
+        </p>
+      </div>
+
+      <!-- Populated dynamically from js/data.js -->
+      <div id="resumeGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6 reveal"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. SKILLS SECTION ==================== -->
+  <section id="skills" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <div class="section-heading-wrap">
+          <span class="watermark-text">Skills</span>
+          <h2 class="relative z-10 text-3xl sm:text-5xl font-extrabold text-white">My Skills</h2>
+        </div>
+        <p class="text-gray-400 max-w-2xl mx-auto mt-5 text-sm sm:text-base">
+          Core technologies across machine learning, deep learning, NLP, computer vision, and full-stack development.
+        </p>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12 reveal" id="skillFilters">
+        <button data-skill-filter="all" class="skill-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-gold text-black transition-all">All</button>
+        <button data-skill-filter="ai" class="skill-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-surface text-gray-300 border border-surface-border hover:border-gold hover:text-gold transition-all">AI &amp; ML</button>
+        <button data-skill-filter="nlp" class="skill-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-surface text-gray-300 border border-surface-border hover:border-gold hover:text-gold transition-all">NLP &amp; Vision</button>
+        <button data-skill-filter="web" class="skill-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-surface text-gray-300 border border-surface-border hover:border-gold hover:text-gold transition-all">Web &amp; Cloud</button>
+      </div>
+
+      <div id="techStackGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-16 reveal"></div>
+      <div id="skillBarsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-6 reveal"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. PROJECTS SECTION ==================== -->
+  <section id="projects" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <div class="section-heading-wrap">
+          <span class="watermark-text">Projects</span>
+          <h2 class="relative z-10 text-3xl sm:text-5xl font-extrabold text-white">Selected Projects</h2>
+        </div>
+        <p class="text-gray-400 max-w-2xl mx-auto mt-5 text-sm sm:text-base">
+          Applied AI, deep learning, NLP, and full-stack software projects. Click any card for full technical details.
+        </p>
+      </div>
+
+      <!-- Project Category Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12 reveal" id="projectFilters">
+        <button data-project-filter="all" class="project-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-gold text-black transition-all">All</button>
+        <button data-project-filter="ai" class="project-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-surface text-gray-300 border border-surface-border hover:border-gold hover:text-gold transition-all">AI &amp; Robotics</button>
+        <button data-project-filter="nlp" class="project-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-surface text-gray-300 border border-surface-border hover:border-gold hover:text-gold transition-all">NLP &amp; Vision</button>
+        <button data-project-filter="web" class="project-filter-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-surface text-gray-300 border border-surface-border hover:border-gold hover:text-gold transition-all">Full-Stack</button>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 reveal"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. AVAILABILITY CTA BANNER ==================== -->
+  <section class="py-20 relative overflow-hidden border-y border-white/10 bg-[#0c0c0c]">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(255,189,57,0.12),transparent_65%)] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-6 mb-14 reveal">
+        <div class="rounded-2xl bg-surface/90 border border-surface-border p-6 text-center">
+          <p class="counter text-3xl sm:text-4xl font-extrabold text-gold" data-target="6">0</p>
+          <p class="text-xs sm:text-sm text-gray-400 mt-2 font-medium">Featured Projects</p>
+        </div>
+        <div class="rounded-2xl bg-surface/90 border border-surface-border p-6 text-center">
+          <p class="counter text-3xl sm:text-4xl font-extrabold text-gold" data-target="15">0</p>
+          <p class="text-xs sm:text-sm text-gray-400 mt-2 font-medium">AI &amp; Dev Frameworks</p>
+        </div>
+        <div class="rounded-2xl bg-surface/90 border border-surface-border p-6 text-center">
+          <p class="counter text-3xl sm:text-4xl font-extrabold text-gold" data-target="2">0</p>
+          <p class="text-xs sm:text-sm text-gray-400 mt-2 font-medium">AI &amp; ML Degrees</p>
+        </div>
+        <div class="rounded-2xl bg-surface/90 border border-surface-border p-6 text-center">
+          <p class="counter text-3xl sm:text-4xl font-extrabold text-gold" data-target="1">0</p>
+          <p class="text-xs sm:text-sm text-gray-400 mt-2 font-medium">Intl. Conference (IC-ICN)</p>
+        </div>
+      </div>
+
+      <div class="text-center max-w-3xl mx-auto reveal">
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
+          Open to <span class="text-gold">Graduate AI/ML</span> &amp; Software Roles
+        </h2>
+        <p class="text-gray-400 text-sm sm:text-base mb-8">
+          Looking for a dedicated AI/ML Engineer, Python Developer, or Full-Stack Software Engineer? Let's connect and build something impactful.
+        </p>
+        <a
+          href="#contact"
+          class="inline-block px-9 py-4 rounded-full bg-gold text-black font-bold text-sm uppercase tracking-wider hover:bg-gold-light hover:shadow-[0_0_30px_rgba(255,189,57,0.45)] transition-all"
+        >
+          Get In Touch
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. CONTACT SECTION ==================== -->
+  <section id="contact" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <div class="section-heading-wrap">
+          <span class="watermark-text">Contact</span>
+          <h2 class="relative z-10 text-3xl sm:text-5xl font-extrabold text-white">Contact Me</h2>
+        </div>
+        <p class="text-gray-400 max-w-2xl mx-auto mt-5 text-sm sm:text-base">
+          Interested in collaborating or discussing graduate roles? Reach out via any channel below or send a direct message.
+        </p>
+      </div>
+
+      <!-- 4 Contact Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14 reveal">
+        <div class="rounded-2xl bg-surface border border-surface-border p-6 text-center hover:border-gold/40 transition-all">
+          <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-2">Location</h3>
+          <p class="text-gray-400 text-sm" data-bind="location">Manchester, United Kingdom</p>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-surface-border p-6 text-center hover:border-gold/40 transition-all">
+          <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-2">Phone</h3>
+          <p class="text-gray-400 text-sm" data-bind="phone">+44 7402 428861</p>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-surface-border p-6 text-center hover:border-gold/40 transition-all">
+          <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-2">Email Address</h3>
+          <p class="text-gray-400 text-sm break-all" data-bind="email">zachikte2706@gmail.com</p>
+        </div>
+
+        <div class="rounded-2xl bg-surface border border-surface-border p-6 text-center hover:border-gold/40 transition-all">
+          <div class="w-16 h-16 mx-auto rounded-full bg-gold/10 border border-gold/30 flex items-center justify-center text-gold mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+          </div>
+          <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-2">Social Profiles</h3>
+          <div class="flex items-center justify-center gap-3 text-sm">
+            <a href="https://github.com/zedd-007" target="_blank" rel="noopener" data-bind-href="github" class="text-gold hover:underline">GitHub</a>
+            <span class="text-gray-600">&bull;</span>
+            <a href="https://www.linkedin.com/in/zaid-chikte-a6078421b/" target="_blank" rel="noopener" data-bind-href="linkedin" class="text-gold hover:underline">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="max-w-3xl mx-auto rounded-3xl bg-surface border border-surface-border p-7 sm:p-10 reveal">
+        <form id="contactForm" class="space-y-5" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <div>
+              <label for="contactName" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Your Name *</label>
+              <input id="contactName" type="text" required placeholder="Jane Doe" class="w-full rounded-xl bg-black border border-surface-border px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-gold transition-colors" />
+            </div>
+            <div>
+              <label for="contactEmail" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Your Email *</label>
+              <input id="contactEmail" type="email" required placeholder="jane@company.com" class="w-full rounded-xl bg-black border border-surface-border px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-gold transition-colors" />
+            </div>
+          </div>
+
+          <div>
+            <label for="contactSubject" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Subject *</label>
+            <input id="contactSubject" type="text" required placeholder="Graduate Role / Project Collaboration" class="w-full rounded-xl bg-black border border-surface-border px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-gold transition-colors" />
+          </div>
+
+          <div>
+            <label for="contactMessage" class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-2">Message *</label>
+            <textarea id="contactMessage" rows="5" required placeholder="Tell me about the opportunity or project..." class="w-full rounded-xl bg-black border border-surface-border px-4 py-3.5 text-sm text-white placeholder-gray-600 focus:outline-none focus:border-gold transition-colors resize-none"></textarea>
+          </div>
+
+          <div class="pt-2">
+            <button type="submit" class="w-full sm:w-auto px-9 py-3.5 rounded-full bg-gold text-black font-bold text-sm uppercase tracking-wider hover:bg-gold-light hover:shadow-[0_0_25px_rgba(255,189,57,0.4)] transition-all">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="bg-[#080808] border-t border-white/10 pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <!-- About Blurb + Clean Social SVGs -->
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">About</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-5">
+            MSc Artificial Intelligence student passionate about machine learning, NLP, computer vision, and building clean full-stack software.
+          </p>
+          <div class="flex items-center gap-3">
+            <a href="https://github.com/zedd-007" target="_blank" rel="noopener" data-bind-href="github" aria-label="GitHub" class="w-10 h-10 rounded-full bg-surface border border-surface-border flex items-center justify-center text-gray-300 hover:text-gold hover:border-gold transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/zaid-chikte-a6078421b/" target="_blank" rel="noopener" data-bind-href="linkedin" aria-label="LinkedIn" class="w-10 h-10 rounded-full bg-surface border border-surface-border flex items-center justify-center text-gray-300 hover:text-gold hover:border-gold transition-colors">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">Quick Links</h3>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li><a href="#home" class="hover:text-gold transition-colors">&rarr; Home</a></li>
+            <li><a href="#about" class="hover:text-gold transition-colors">&rarr; About</a></li>
+            <li><a href="#resume" class="hover:text-gold transition-colors">&rarr; Resume</a></li>
+            <li><a href="#skills" class="hover:text-gold transition-colors">&rarr; Skills</a></li>
+            <li><a href="#projects" class="hover:text-gold transition-colors">&rarr; Projects</a></li>
+            <li><a href="#contact" class="hover:text-gold transition-colors">&rarr; Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Focus Areas -->
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">Focus Areas</h3>
+          <ul class="space-y-2.5 text-sm text-gray-400">
+            <li>&rarr; Machine Learning &amp; Deep Learning</li>
+            <li>&rarr; NLP &amp; LLM Integration</li>
+            <li>&rarr; Computer Vision (OpenCV)</li>
+            <li>&rarr; Classical AI &amp; A* Planning</li>
+            <li>&rarr; MERN Stack &amp; Python Flask</li>
+          </ul>
+        </div>
+
+        <!-- Direct Contact -->
+        <div>
+          <h3 class="text-white font-bold text-lg mb-4">Have a Question?</h3>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li data-bind="location">Manchester, United Kingdom</li>
+            <li data-bind="phone">+44 7402 428861</li>
+            <li class="break-all" data-bind="email">zachikte2706@gmail.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>&copy; <span id="currentYear"></span> <span data-bind="fullName" class="text-gray-300 font-medium">Zaid Chikte</span>. All rights reserved.</p>
+        <button id="scrollTopBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-surface-border text-gray-300 hover:border-gold hover:text-gold transition-all">
+          <span>Back to Top</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl rounded-3xl bg-[#121212] border border-surface-border overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <button id="closeProjectModal" type="button" aria-label="Close modal" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/70 border border-white/15 text-gray-300 hover:text-gold hover:border-gold flex items-center justify-center transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <div id="modalMockup" class="h-52 w-full bg-[#0b0b0b] border-b border-white/10 overflow-hidden flex items-center justify-center"></div>
+
+      <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+        <div>
+          <span id="modalCategory" class="text-xs font-bold uppercase tracking-widest text-gold"></span>
+          <h3 id="modalTitle" class="text-2xl font-extrabold text-white mt-1"></h3>
+        </div>
+        <p id="modalDescription" class="text-gray-400 text-sm leading-relaxed"></p>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-2.5">Key Highlights</h4>
+          <ul id="modalFeatures" class="space-y-2 text-sm text-gray-300"></ul>
+        </div>
+        <div id="modalTags" class="flex flex-wrap gap-2 pt-1"></div>
+        <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-white/10">
+          <a id="modalDemoLink" href="#" target="_blank" rel="noopener" class="px-6 py-2.5 rounded-full bg-gold text-black font-bold text-xs uppercase tracking-wider hover:bg-gold-light transition-colors">Live / Repo</a>
+          <a id="modalGithubLink" href="#" target="_blank" rel="noopener" class="px-6 py-2.5 rounded-full border border-white/25 text-white font-bold text-xs uppercase tracking-wider hover:border-gold hover:text-gold transition-colors">View GitHub</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOMIZE SLIDE-OVER DRAWER ==================== -->
+  <div id="customizeBackdrop" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm">
+    <div id="customizeDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#111111] border-l border-surface-border shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+      <div class="flex items-center justify-between px-6 py-5 border-b border-white/10">
+        <div>
+          <h3 class="text-lg font-bold text-white">Customize Portfolio</h3>
+          <p class="text-xs text-gray-400">Preview changes live (edit js/data.js to make permanent).</p>
+        </div>
+        <button id="closeCustomizeBtn" type="button" class="p-2 rounded-lg text-gray-400 hover:text-gold hover:bg-surface transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Full Name</label>
+          <input id="editFullName" type="text" class="w-full rounded-xl bg-black border border-surface-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Primary Role</label>
+          <input id="editRole" type="text" class="w-full rounded-xl bg-black border border-surface-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Short Bio</label>
+          <textarea id="editBio" rows="4" class="w-full rounded-xl bg-black border border-surface-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold resize-none"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Email</label>
+          <input id="editEmail" type="email" class="w-full rounded-xl bg-black border border-surface-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Phone</label>
+          <input id="editPhone" type="text" class="w-full rounded-xl bg-black border border-surface-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">Location</label>
+          <input id="editLocation" type="text" class="w-full rounded-xl bg-black border border-surface-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">GitHub URL</label>
+          <input id="editGithub" type="url" class="w-full rounded-xl bg-black border border-surface-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-gray-400 mb-1.5">LinkedIn URL</label>
+          <input id="editLinkedin" type="url" class="w-full rounded-xl bg-black border border-surface-border px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-gold" />
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-white/10 flex items-center justify-between gap-3">
+        <button id="resetProfileBtn" type="button" class="px-4 py-2.5 rounded-full border border-surface-border text-xs font-semibold text-gray-400 hover:text-white hover:border-white/30 transition-colors">Reset Default</button>
+        <button id="saveProfileBtn" type="button" class="px-6 py-2.5 rounded-full bg-gold text-black font-bold text-xs uppercase tracking-wider hover:bg-gold-light transition-colors">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <div class="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-[#161616] border border-gold/50 shadow-2xl text-sm text-white">
+      <span class="w-2.5 h-2.5 rounded-full bg-gold"></span>
+      <span id="toastMessage">Action completed!</span>
+    </div>
+  </div>
+
+  <!-- Portfolio Data & Logic -->
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

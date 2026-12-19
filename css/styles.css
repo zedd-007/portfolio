@@ -1,0 +1,136 @@
+/* ==========================================================================
+   Zaid Chikte Portfolio — Custom Styles
+   Dark Theme (#000000), Elevated Cards (#161616), Gold Accent (#ffbd39)
+   ========================================================================== */
+
+body {
+  background-color: #000000;
+  color: #d1d5db;
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffbd39;
+}
+
+/* Oversized Watermark Section Headings */
+.section-heading-wrap {
+  position: relative;
+  display: inline-block;
+}
+.watermark-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(3.8rem, 11vw, 7.5rem);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.055);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+  line-height: 1;
+}
+.watermark-left {
+  left: 0;
+  transform: translate(0, -50%);
+}
+
+/* Navigation Active Link Underline */
+.nav-link {
+  position: relative;
+  padding-bottom: 4px;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #ffbd39;
+  transition: width 0.3s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+.nav-link.active {
+  color: #ffbd39;
+}
+
+/* Typewriter Blinking Cursor */
+.typewriter-cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1.1em;
+  background-color: #ffbd39;
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: blink 0.8s infinite;
+}
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Floating Tech Badges Animation */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.float-slow {
+  animation: floatY 4.5s ease-in-out infinite;
+}
+.float-med {
+  animation: floatY 3.6s ease-in-out infinite 0.7s;
+}
+.float-fast {
+  animation: floatY 5.2s ease-in-out infinite 1.2s;
+}
+
+/* Scroll Reveal Animations */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Progress Bar Fill Transition */
+.skill-bar-fill {
+  width: 0%;
+  transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Project Card Hover Overlay */
+.project-card .project-overlay {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.project-card:hover .project-overlay {
+  opacity: 1;
+}
+
+/* Subtle Glow Accent */
+.gold-glow {
+  box-shadow: 0 0 40px rgba(255, 189, 57, 0.14);
+}
