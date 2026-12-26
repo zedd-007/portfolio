@@ -33,7 +33,7 @@ window.PORTFOLIO_DATA = {
   /* 3. Resume Cards (Education, Experience & Activities) */
   resume: [
     {
-      period: 'Sep 2025 — Sep 2027',
+      period: 'Sep 2026 — Sep 2027',
       title: 'MSc Artificial Intelligence',
       organization: 'Manchester Metropolitan University · Manchester, UK',
       badge: 'Education',
